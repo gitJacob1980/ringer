@@ -451,6 +451,8 @@ checks and raw logs support — no vibes, no worker self-reports.
 
 - 2026-07-09 persona-review (pitch-foundry exec-briefing panel): 0/2 first-try+retry. Produced coherent review CONTENT as chat text but never wrote report.md — does not reliably use file-write tools under opencode. Demoted; do not re-audition for file-deliverable tasks without a write-tool probe first.
 
+- 2026-12-03 code-feature, high (reify-841-demo-framework, PowerShell 7 + pinned PnP.PowerShell 3.4.1, mocked Pester, worktrees + fix-swarm patch export): 2 lanes, both BLOCKED on round 1 by REAL verifier defects in the orchestrator's acceptance suites (non-ASCII '§' tripped PSUseBOMForUnicodeEncodedFile; a -like '*PFLender*' count also matched PFLenderId). Both workers filed precise VERIFIER-DEFECT.md files with evidence instead of bending code. site-template (~530 lines, 109k tokens, 11 min) was complete and passed once the suite was fixed; hub-lists stopped early at the defect (59k tokens) and passed first try on the rerun (87k tokens, 7 min). Lesson: lint the acceptance files themselves and grep them for non-ASCII before launching; count assertions need whole-name matching.
+
 ## gpt-5.6-luna (codex)
 - 2026-07-09 code-feature (unlock-ai guide-format conversion, strict type-contract check): 1/1 first-try, 42.6k tokens, 80s. Followed a multi-file TS pattern precisely at $1/$6 pricing. Good candidate for mechanical codegen/docs lanes; audition in adjacent types.
 
