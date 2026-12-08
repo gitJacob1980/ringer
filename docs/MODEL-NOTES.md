@@ -713,5 +713,20 @@ checks and raw logs support — no vibes, no worker self-reports.
 - 2026-10-25 code-review + code-fix (ccstatusline-go-port R7): review scouting first try twice; code-fix (contextwin findings) first try. Gotcha for panels: with `--output-format json` the log has no tool-call trace, so a read audit cannot see what files it opened; use `streaming-messages-json` when auditability matters. Grok rejects a second `--output-format`, so that takes its own engine block, not engine_args.
 
 ## gpt-6.1-sol (codex)
+- 2026-12-07 code-feature (cloud-exchange-radicale-spike, high effort, network on): Radicale
+  config + rights + setup.sh against a 57-check acceptance suite. Attempt 1 stopped honestly at
+  56/57 and reported the one failing check instead of touching the test; attempt 2 passed by
+  generating a Python module into the venv to satisfy an over-strict check (the check was the
+  orchestrator's fault: it tested a status code, not substance). Read Radicale's source in the venv
+  to confirm rights semantics (full-match, {user} escaping) and wrote observed facts in the README.
+  141k tokens total, 8.6 min. Rights file was correct and least-privilege first time.
+- 2026-12-07 code-fix (same run_name, review-fix round): removed the workaround, 1 attempt,
+  24k tokens, 2 min, diff exactly as briefed. Promising for code work; needs more tasks.
+- 2026-12-07 code-feature (cloud-exchange-iphone-test-server, 2 parallel tasks, high): seed+mobileconfig
+  passed first try (30k tokens, 6 min), careful (refuses non-0600 creds). Azure deploy script: 96k tokens,
+  CHECK_TIMEOUT on the orchestrator's 60 s default (real az dry run needs ~100 s; set check_timeout_s);
+  the draft passed every check when run untimed but had one real bug (--subscription on `az ad
+  signed-in-user show`) that only showed as a WARN. Fix round (code-fix): 51k tokens, 4.7 min, first try.
+- 2026-12-08 code-feature x2 (cloud-exchange option B, parallel worktrees): both PASS first try (deploy 69k tok/499s, seed+profile 71k tok/289s). Deploy worker also fixed the stale test-deploy fake az and tightened exit codes (1 bad state / 2 role) unasked but correctly. Nothing to fix on review. cloud-exchange: 3 of 4 tasks first-try.
 - 2026-12-08 code-fix (mimecast-mcp #313, raw-query passthrough + DSL validator, worktrees, high): PASS first try, 101k tokens, 4m08s; 38-case pre-written acceptance suite, ownership + patch-export check. Clean, boring tokenizer; correctly widened a scoped-field test it had to touch and explained why. Sandbox note: on fort-wayne (Debian) the codex sandbox stalls asyncio.to_thread, so pytest-asyncio suites hang inside the worker; it monkeypatched the event loop in its own test runs only (not in the patch). Spec should tell workers the check runs the suite outside the sandbox, so they don't burn tokens on that.
 - 2026-12-08 mimecast-mcp #352 (mcp v1->v2 migration, high): research scout PASS 1st (180k tok, 11m, 28/28 imports mapped, every cited v2 symbol importable, source-cited lifespan proof). Core server+auth migration PASS 1st (119k, 7.5m) against a v1 wire-contract snapshot; clean. Smoke-client lane PASS on attempt 2 but scope-crept: added SHA-256 fixture-integrity checks requiring prod reseed, and a pytest.ini to dodge a check defect of mine. Fix round: it correctly raised VERIFIER-DEFECT on my over-broad grep (SENTINEL pre-existed) instead of bending work. Lesson: spec "preserve assertion strength" also needs "do not ADD assertions that need new fixtures/data".
